@@ -1,6 +1,10 @@
 # Backlog consolidado e especificações
 
-Leticia Saraiva da Silva. Projeto de Bloco, TP3.
+Leticia Saraiva da Silva. Projeto de Bloco, TP3, revisado no TP4.
+
+## Revisão do TP4
+
+O combate passou de tempo real para turnos em tabuleiro hexagonal (sistema 12A All-Stars). Mudaram os critérios de BL01 e BL03, o BL05 passou a valer após a primeira visita, o BL09 foi removido e o BL11 passou a Could.
 
 ## Ajustes de escopo desde o TP1
 
@@ -18,6 +22,8 @@ Leticia Saraiva da Silva. Projeto de Bloco, TP3.
 
 ## Aprendizados de validação
 
+Registrados no TP3. As mudanças do TP4 (turnos, remoção do BL09 e BL11 como Could) substituem os efeitos correspondentes abaixo.
+
 | Aprendizado | Fonte | Efeito no backlog |
 |---|---|---|
 | O tempo de setup faz o grupo desistir antes de jogar. | Entrevista da Ana (TP1) | BL01 e BL02 são Must e entram logo na primeira sprint. |
@@ -30,35 +36,36 @@ Leticia Saraiva da Silva. Projeto de Bloco, TP3.
 
 ## Backlog priorizado
 
-| ID | Item | Origem | Prioridade | Sprint |
-|---|---|---|---|---|
-| BL01 | Detecção automática de dispositivos | RF02, F1.1 | Must | 1 |
-| BL02 | Início de partida em poucos passos | RF01, RNF03, F1.2 | Must | 2 |
-| BL03 | Motor de combate com input de baixa latência | RNF01, RF05 (básico), F3.1 | Must | 1 e 2 |
-| BL04 | Contenção de erros sem derrubar a sessão | RNF02, F3.3 | Must | 2 |
-| BL05 | Funcionamento totalmente offline | RNF05 | Must | 1 |
-| BL06 | Seleção de personagem básica | RF03 (básico), F2.1 | Must | 1 |
-| BL07 | Placar, cronômetro e tela de resultado | RF10, F5.1 | Should | 3 |
-| BL08 | Revanche rápida | RF04, F5.2 | Should | 3 |
-| BL09 | Configuração de partida com valores padrão | F1.3 | Should | 2 |
-| BL10 | Combos e cancelamentos | RF05, F3.2 | Should | 3 |
-| BL11 | Remapeamento de controles | RF06, F4.1 | Should | 3 |
-| BL12 | Preview visual de personagens | RF03, F2.1 | Could | 4 |
-| BL13 | Perfis de controle salvos | F4.2 | Could | 4 |
-| BL14 | Frame data em menu avançado | RF07, F2.2 | Could | 4 |
+| ID | Item | Origem | Prioridade | Sprint | Situação no TP4 |
+|---|---|---|---|---|---|
+| BL01 | Controles compartilhados | RF02, F1.1 | Must | 1 | Adaptado |
+| BL02 | Início de partida em poucos passos | RF01, RNF03, F1.2 | Must | 2 | Feito, falta teste com pessoas |
+| BL03 | Motor de combate por turnos | RNF01, RF05 (básico), F3.1 | Must | 1 e 2 | Adaptado |
+| BL04 | Contenção de erros sem derrubar a sessão | RNF02, F3.3 | Must | 2 | Feito com desvio |
+| BL05 | Funcionamento totalmente offline | RNF05 | Must | 1 | Feito |
+| BL06 | Seleção de personagem básica | RF03 (básico), F2.1 | Must | 1 | Feito |
+| BL07 | Placar, cronômetro e tela de resultado | RF10, F5.1 | Should | 3 | Parcial |
+| BL08 | Revanche rápida | RF04, F5.2 | Should | 3 | Feito |
+| BL09 | Configuração de partida com valores padrão | F1.3 | Removido | - | Removido |
+| BL10 | Combos e cancelamentos | RF05, F3.2 | Should | 3 | Pendente |
+| BL11 | Remapeamento de controles | RF06, F4.1 | Could | 4 | Pendente |
+| BL12 | Preview visual de personagens | RF03, F2.1 | Could | 4 | Pendente |
+| BL13 | Perfis de controle salvos | F4.2 | Could | 4 | Pendente |
+| BL14 | Frame data em menu avançado | RF07, F2.2 | Could | 4 | Parcial |
 
 ## Especificações
 
-### BL01: Detecção automática de dispositivos
+### BL01: Controles compartilhados
 
 - **Prioridade:** Must | **Sprint:** 1
 - **Origem:** RF02 e F1.1. Entrevista da Ana. Momento crítico: setup inicial.
-- **História:** Como jogador casual, quero que o jogo reconheça o teclado e os controles sozinho, para começar a jogar sem configurar nada.
+- **História:** Como jogador casual, quero jogar sem configurar dispositivos, para começar logo.
 - **Critérios de aceitação:**
-  - Com um teclado e um controle USB conectados, cada jogador é ligado a um dispositivo assim que o jogo abre, sem configuração manual.
-  - Se um controle for conectado com o jogo já aberto, ele é reconhecido em até 3 segundos.
-  - Se nenhum dispositivo for reconhecido, o jogo mostra uma mensagem clara e deixa o jogador escolher o dispositivo manualmente.
+  - Os dois jogadores jogam com o mesmo mouse e teclado, sem tela de configuração.
+  - Botões e tiles podem ser focados e acionados pelo teclado.
+  - A tela indica de quem é a vez.
 - **Dependências:** Nenhuma
+- **Antes (TP3):** detecção automática de teclado e controle USB em até 3 segundos, com escolha manual em caso de falha. Mudou porque não há controle para teste.
 
 ### BL02: Início de partida em poucos passos
 
@@ -71,17 +78,19 @@ Leticia Saraiva da Silva. Projeto de Bloco, TP3.
   - O caminho principal não pede nenhuma opção de personalização.
 - **Dependências:** BL01 e BL06
 
-### BL03: Motor de combate com input de baixa latência
+### BL03: Motor de combate por turnos
 
 - **Prioridade:** Must | **Sprint:** 1 e 2
 - **Origem:** RNF01, RF05 (parte básica) e F3.1. Entrevista do Bruno.
-- **História:** Como jogador competitivo, quero que cada comando seja respondido no frame certo, para sentir que o jogo obedece.
+- **História:** Como jogador competitivo, quero que cada ação siga regras claras e responda na hora, para decidir com estratégia.
 - **Critérios de aceitação:**
-  - Os dois jogadores conseguem andar, pular, atacar e se defender, cada um com o seu dispositivo.
-  - O comando é aplicado no mesmo frame em que é lido ou no seguinte (a 60 FPS, cada frame dura cerca de 17 milissegundos).
-  - O jogo roda a 60 FPS no computador usado nos testes, que será definido na Sprint 1.
-  - Quando a vida de um jogador chega a zero, o round termina e o vencedor é registrado.
-- **Dependências:** BL01, BL05 e BL06
+  - A velocidade define a ordem e o número de tiles andados (velocidade / 3, arredondado para cima).
+  - No turno, o jogador age e se move na ordem que quiser.
+  - O golpe acerta se o dado atingir o mínimo; crítico a partir de 15 no d20 e 25 no d30.
+  - O alvo pode desviar (rolagem maior que a do atacante) ou usar um golpe de defesa.
+  - A luta termina quando a vida ou a sanidade chega a zero.
+- **Dependências:** BL05 e BL06
+- **Antes (TP3):** andar, pular, atacar e defender a 60 FPS, com resposta em até um frame.
 
 ### BL04: Contenção de erros sem derrubar a sessão
 
@@ -89,7 +98,7 @@ Leticia Saraiva da Silva. Projeto de Bloco, TP3.
 - **Origem:** RNF02 e F3.3. Entrevista da Carla. Momento crítico: estabilidade.
 - **História:** Como organizador de evento, quero que um erro interno não encerre a partida, para o evento não parar.
 - **Critérios de aceitação:**
-  - Se acontecer um erro em uma parte secundária, como o placar ou os efeitos, a partida continua e o erro é registrado em um arquivo de log.
+  - Se acontecer um erro em uma parte secundária, como o placar ou o histórico, a partida continua e o erro é registrado no armazenamento local do navegador (no TP3: arquivo de log).
   - Se acontecer um erro no combate, o jogo volta para a Seleção de Personagem com uma mensagem, sem fechar.
   - Em um teste de 30 minutos com várias partidas seguidas, o jogo não trava.
 - **Dependências:** BL03
@@ -100,7 +109,7 @@ Leticia Saraiva da Silva. Projeto de Bloco, TP3.
 - **Origem:** RNF05. Domínio do produto (TP1).
 - **História:** Como anfitrião da sessão, quero jogar sem internet, para usar o jogo em qualquer lugar.
 - **Critérios de aceitação:**
-  - O jogo abre e roda sem conexão, e todas as imagens, sons e dados ficam guardados localmente.
+  - Após a primeira visita, o jogo abre e roda sem conexão, com imagens e dados guardados localmente.
   - Com a rede desligada, todos os itens do backlog continuam funcionando.
   - Nenhuma tela pede login, conta ou pagamento.
 - **Dependências:** Nenhuma (vale para todos os itens)
@@ -138,16 +147,9 @@ Leticia Saraiva da Silva. Projeto de Bloco, TP3.
   - Existe uma opção para encerrar a sessão.
 - **Dependências:** BL07
 
-### BL09: Configuração de partida com valores padrão
+### BL09: Configuração de partida (removido no TP4)
 
-- **Prioridade:** Should | **Sprint:** 2
-- **Origem:** F1.3 (TP2). Entrevista da Ana (muita customização atrapalha) e lacuna 2 do TP2.
-- **História:** Como jogador casual, quero começar sem precisar decidir regras, para não perder tempo antes de jogar.
-- **Critérios de aceitação:**
-  - A tela permite escolher o número de rounds e a arena, já com valores padrão marcados.
-  - Um botão "Jogar com padrões" inicia a partida em uma única ação.
-  - A tela aparece só na primeira partida da sessão.
-- **Dependências:** BL06
+Rounds e arena não têm regras na mecânica atual. O jogo usa batalha única em mapa único.
 
 ### BL10: Combos e cancelamentos
 
@@ -162,7 +164,7 @@ Leticia Saraiva da Silva. Projeto de Bloco, TP3.
 
 ### BL11: Remapeamento de controles
 
-- **Prioridade:** Should | **Sprint:** 3
+- **Prioridade:** Could | **Sprint:** 4
 - **Origem:** RF06 e F4.1. Entrevista do Bruno.
 - **História:** Como jogador competitivo, quero usar meu próprio layout de botões, para jogar do jeito que já domino.
 - **Critérios de aceitação:**

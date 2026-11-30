@@ -1,0 +1,37 @@
+[
+  {
+    "id": "kurusu", "name": "Kurusu", "title": "Tamashi User · Brawler", "universe": "DREAMS",
+    "portrait": "/characters/kurusu.png", "types": ["Mystic"],
+    "hp": 15, "sanity": 14, "speed": 18, "die": 20, "armor": 0,
+    "tamashi": { "name": "Tengu", "portrait": "/characters/tengu.png", "hp": 5 },
+    "moves": [
+      { "id": "saber-slash", "name": "Saber Slash", "user": "self", "category": "physical", "range": "close", "min": 6, "text": "Corte com o sabre (1d2). Crítico: estocada (1d8).", "target": "enemy", "onHit": [{ "type": "damage", "dice": "1d2" }], "onCrit": [{ "type": "damage", "dice": "1d8" }] },
+      { "id": "parry", "name": "Parry", "user": "self", "category": "physical", "range": "close", "min": 12, "text": "Defesa (Counter): ignora o dano de um atacante próximo.", "target": "defense", "defense": "counter" },
+      { "id": "evoke", "name": "Evoke", "user": "self", "category": "status", "range": "self", "min": 6, "text": "Invoca o Tengu. Crítico: Quick Action.", "target": "self", "onHit": [{ "type": "summon" }], "onCrit": [{ "type": "summon" }, { "type": "quick" }] },
+      { "id": "tricksters-gaze", "name": "Trickster's Gaze", "user": "self", "category": "status", "range": "mid", "min": 6, "text": "Intimida (1d2 de sanidade) e deixa o alvo Vulnerável. Crítico: 1d4.", "target": "enemy", "onHit": [{ "type": "sanity", "dice": "1d2" }, { "type": "vulnerable", "to": "target" }], "onCrit": [{ "type": "sanity", "dice": "1d4" }, { "type": "vulnerable", "to": "target" }] },
+      { "id": "mystic-foresee", "name": "Mystic Foresee", "user": "self", "category": "status", "range": "self", "min": 9, "text": "Fica Focused. Crítico: Quick Action.", "target": "self", "onHit": [{ "type": "focus" }], "onCrit": [{ "type": "focus" }, { "type": "quick" }] },
+      { "id": "cloak-of-disguise", "name": "Cloak of Disguise", "user": "self", "category": "special", "range": "close", "min": 12, "text": "Defesa (Counter): o atacante fica Vulnerável. Crítico: causa 1d2.", "target": "defense", "defense": "counter", "onHit": [{ "type": "vulnerable", "to": "target" }], "onCrit": [{ "type": "vulnerable", "to": "target" }, { "type": "damage", "dice": "1d2" }] },
+      { "id": "energy-blast", "name": "Energy Blast", "user": "self", "category": "physical", "range": "close", "min": 12, "text": "Rajada de energia (1d4).", "target": "enemy", "onHit": [{ "type": "damage", "dice": "1d4" }] },
+      { "id": "med-spray", "name": "Med Spray", "user": "self", "category": "special", "range": "self", "min": 9, "text": "Cura 1d2. Crítico: 1d4 e Quick Action.", "target": "self", "onHit": [{ "type": "heal", "dice": "1d2" }], "onCrit": [{ "type": "heal", "dice": "1d4" }, { "type": "quick" }] },
+      { "id": "grappling-hook", "name": "Grappling Hook", "user": "self", "category": "physical", "range": "long", "min": 9, "text": "Gancho à distância (1d2). Crítico: Quick Action.", "target": "enemy", "onHit": [{ "type": "damage", "dice": "1d2" }], "onCrit": [{ "type": "damage", "dice": "1d2" }, { "type": "quick" }] },
+      { "id": "fan-strike", "name": "Fan Strike", "user": "tamashi", "category": "physical", "range": "close", "min": 6, "text": "Golpe de leque (1d2). Crítico: alvo Vulnerável.", "target": "enemy", "onHit": [{ "type": "damage", "dice": "1d2" }], "onCrit": [{ "type": "damage", "dice": "1d2" }, { "type": "vulnerable", "to": "target" }] },
+      { "id": "flight-trick", "name": "Flight Trick", "user": "tamashi", "category": "physical", "range": "dash", "min": 15, "text": "Investida inesperada (1d10).", "target": "enemy", "onHit": [{ "type": "damage", "dice": "1d10" }] }
+    ]
+  },
+  {
+    "id": "migueru", "name": "Migueru", "title": "Tamashi User · Tank", "universe": "DREAMS",
+    "portrait": "/characters/migueru.png", "types": ["Metal"],
+    "hp": 18, "sanity": 14, "speed": 10, "die": 20, "armor": 6, "armorSlows": true,
+    "passive": "Tin Man: começa com 6 Armor Tokens, que absorvem dano. Cada 2 tokens tiram 1 de velocidade.",
+    "tamashi": { "name": "Lancelot", "portrait": "/characters/lancelot.png", "hp": 10 },
+    "moves": [
+      { "id": "sword-slash", "name": "Sword Slash", "user": "self", "category": "physical", "range": "close", "min": 6, "text": "Corte de espada (1d4). Crítico: estocada (1d10).", "target": "enemy", "onHit": [{ "type": "damage", "dice": "1d4" }], "onCrit": [{ "type": "damage", "dice": "1d10" }] },
+      { "id": "shield-slam", "name": "Shield Slam", "user": "self", "category": "physical", "range": "shortDash", "min": 9, "text": "Investida com escudo (1d2). Crítico: 1d4. Erro: fica Vulnerável.", "target": "enemy", "onHit": [{ "type": "damage", "dice": "1d2" }], "onCrit": [{ "type": "damage", "dice": "1d4" }], "onMiss": [{ "type": "vulnerable", "to": "self" }] },
+      { "id": "withstand", "name": "Withstand", "user": "self", "category": "status", "range": "self", "min": 12, "text": "Defesa (Counter): aguenta um ataque de qualquer alcance.", "target": "defense", "defense": "counter" },
+      { "id": "evoke", "name": "Evoke", "user": "self", "category": "status", "range": "self", "min": 6, "text": "Invoca o Lancelot. Crítico: Quick Action.", "target": "self", "onHit": [{ "type": "summon" }], "onCrit": [{ "type": "summon" }, { "type": "quick" }] },
+      { "id": "plate-repairs", "name": "Plate Repairs", "user": "self", "category": "status", "range": "self", "min": 9, "maxArmor": 6, "text": "Recupera 1d4 Armor Tokens (só com 6 ou menos). Crítico: Quick Action.", "target": "self", "onHit": [{ "type": "armor", "dice": "1d4" }], "onCrit": [{ "type": "armor", "dice": "1d4" }, { "type": "quick" }] },
+      { "id": "sword-spin", "name": "Sword Spin", "user": "tamashi", "category": "physical", "range": "mid", "min": 12, "text": "Giro de espada (1d8).", "target": "enemy", "onHit": [{ "type": "damage", "dice": "1d8" }] },
+      { "id": "shiny-knight", "name": "Shiny Knight", "user": "tamashi", "category": "physical", "range": "longDash", "min": 15, "text": "Investida de lança (1d10). Depois, Lancelot fica Vulnerável.", "target": "enemy", "onHit": [{ "type": "damage", "dice": "1d10" }, { "type": "vulnerable", "to": "self" }] }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "board": { "columns": 25, "rows": 12, "spawns": { "p1": { "col": 6, "row": 5 }, "p2": { "col": 18, "row": 5 } } },
+  "speedPerTile": 3,
+  "critFrom": { "20": 15, "30": 25 },
+  "ranges": { "contact": 1, "close": 2, "mid": 4, "long": 5 },
+  "longDashSpeedBonus": 3,
+  "shortDashFactor": 0.5,
+  "dashReach": 1,
+  "pinchRatio": 0.3
+}

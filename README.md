@@ -1,96 +1,35 @@
-# Arena
+# 12A All-Stars — Arena
 
-Protótipo de uma tela de seleção e fluxo de partida para um jogo de luta local, inspirado em jogos clássicos de arcade.
-
-O projeto está sendo mantido intencionalmente simples para que a UX/UI, os sprites e a identidade visual possam ser substituídos posteriormente.
-
-## Estado atual
-
-- Tela inicial com as opções:
-  - Jogar
-  - Controles
-  - Instruções
-- Fluxo de configuração dos dispositivos dos jogadores.
-- Seleção de personagens para os dois jogadores.
-- Configuração inicial da partida.
-- Tela de luta simulada.
-- Resultado da luta.
-- Opções de revanche ou troca de personagens.
-- Tela de controles com perfis simulados.
-- Tela de instruções preparada para receber o manual do jogo.
-- Modo claro e escuro usando tokens de tema reutilizáveis.
-- Paleta roxa centralizada em variáveis CSS.
-
-## Tecnologias
-
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- Lucide React
-- shadcn/ui
-
-## Estrutura principal
-
-```text
-app/
-├── globals.css       # Tokens de tema, paleta e estilos globais
-├── layout.tsx        # Layout e metadados da aplicação
-└── page.tsx          # Estado e navegação entre as telas
-
-screens/
-├── all-screens.tsx         # Telas compartilhadas e componentes auxiliares
-├── home-screen.tsx         # Menu inicial
-├── device-screen.tsx       # Configuração dos dispositivos
-├── character-screen.tsx    # Seleção de personagens
-├── match-setup-screen.tsx  # Configuração da partida
-├── fight-screen.tsx        # Combate simulado
-├── result-screen.tsx       # Resultado do combate
-├── rematch-screen.tsx      # Opções após a luta
-└── controls-screen.tsx     # Configuração dos controles
-```
+Luta tática por turnos para dois jogadores no mesmo computador, em tabuleiro hexagonal. Projeto de Bloco (Instituto Infnet), incremento do TP4.
 
 ## Como executar
 
-Instale as dependências:
-
 ```bash
 pnpm install
+pnpm dev        # http://localhost:3000
+pnpm test       # testes do motor
+pnpm typecheck
+pnpm build && pnpm start   # versão de produção (com modo offline)
 ```
 
-Inicie o ambiente de desenvolvimento:
+## Estrutura
 
-```bash
-pnpm dev
+```text
+data/            personagens e regras (JSON)
+lib/game/        motor do jogo: TypeScript puro, sem React
+components/      tabuleiro, HUD, painel de ações, tratamento de erros
+screens/         início, seleção, luta, resultado, instruções
+tests/           testes derivados do backlog
+docs/TP4.md      rastreabilidade, revisão do código, decisões e desvios
 ```
 
-Abra [http://localhost:3000](http://localhost:3000) no navegador.
+## Adicionar um personagem
 
-## Scripts
+Inclua o retrato em `public/characters/` e a ficha em `data/characters.json`. A seleção agrupa por `universe`. Golpes com efeitos que o motor ainda não conhece precisam de código novo em `lib/game/engine.ts`.
 
-```bash
-pnpm dev      # Inicia o servidor de desenvolvimento
-pnpm build    # Gera a build de produção
-pnpm start    # Inicia a aplicação em produção
-```
+## Simular erros (demonstração do BL04)
 
-## Direção visual
+- `/?erro=historico`: o histórico falha e a partida continua.
+- `/?erro=combate`: o combate falha no primeiro movimento e o jogo volta à seleção.
 
-A interface atual funciona como uma base estrutural, com uma apresentação simples e inspirada em menus de jogos antigos. Os elementos visuais de personagens ainda são representações temporárias com letras e cores.
-
-A intenção é substituir futuramente:
-
-- Avatares temporários por sprites próprios.
-- Textos e regras simuladas pelo manual definitivo do jogo.
-- Componentes visuais pela UX/UI final.
-- Dados estáticos por lógica real de jogo e dispositivos.
-
-## Paleta e temas
-
-As cores principais estão definidas em `app/globals.css` através de variáveis CSS semânticas. A paleta pode ser reutilizada nos componentes, no Tailwind e em estilos próprios sem precisar alterar cada tela individualmente.
-
-O tema claro e escuro é controlado pelos tokens de tema, mantendo a mesma identidade roxa nos dois modos.
-
-## Observações
-
-Este projeto é um protótipo de interface. As interações de dispositivos, combate, controles e perfis são simuladas localmente e ainda não representam a lógica final do jogo.
+Os erros ficam em `localStorage`, na chave `arena.errors`.
