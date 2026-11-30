@@ -1,45 +1,21 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { OfflineSupport } from '@/components/offline-support'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Arena Local — Luta 2D',
-  description: 'Protótipo navegável de um jogo de luta 2D local para dois jogadores.',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  title: '12A All-Stars — Arena',
+  description: 'Luta tática por turnos para dois jogadores no mesmo computador.',
+  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
 }
 
-export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#1A0B2E',
-}
+export const viewport: Viewport = { themeColor: '#1b1c20' }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
-      <body className="antialiased">
+      <body>
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <OfflineSupport />
       </body>
     </html>
   )

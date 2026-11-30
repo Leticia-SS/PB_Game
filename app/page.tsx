@@ -1,50 +1,60 @@
 'use client'
-
 import { useState } from 'react'
-import { HomeScreen } from '@/screens/home-screen'
-import { DeviceScreen } from '@/screens/device-screen'
-import { CharacterScreen } from '@/screens/character-screen'
-import { MatchSetupScreen } from '@/screens/match-setup-screen'
+import { ErrorBoundary } from '@/components/error-boundary'
+import { CharacterScreen, type Picks } from '@/screens/character-screen'
 import { FightScreen } from '@/screens/fight-screen'
+import { HomeScreen } from '@/screens/home-screen'
+import { InstructionsScreen } from '@/screens/instructions-screen'
 import { ResultScreen } from '@/screens/result-screen'
-import { RematchScreen } from '@/screens/rematch-screen'
-import { ControlsScreen } from '@/screens/controls-screen'
-import { InstructionsScreen } from '@/screens/all-screens'
-export type Screen = 'home' | 'devices' | 'characters' | 'setup' | 'fight' | 'result' | 'rematch' | 'controls' | 'instructions'
-export type Character = { name: string; title: string; color: string; icon: string }
+import type { Game, PlayerId } from '@/lib/game/types'
 
-export const characters: Character[] = [
-  { name: 'Nyx', title: 'A Sombra', color: '#7C3AED', icon: 'N' },
-  { name: 'Luma', title: 'A Fulgor', color: '#C4B5FD', icon: 'L' },
-  { name: 'Vexa', title: 'A Íris', color: '#D946EF', icon: 'V' },
-  { name: 'Orion', title: 'O Guardião', color: '#4F46E5', icon: 'O' },
-]
+type Screen = 'home' | 'characters' | 'fight' | 'result' | 'instructions'
+const noPicks: Picks = { p1: null, p2: null }
+const noScore = { p1: 0, p2: 0 }
+const crashMessage = 'Ocorreu um erro no combate. A sessão foi mantida: escolha os lutadores e tente de novo.'
 
 export default function Page() {
   const [screen, setScreen] = useState<Screen>('home')
-  const [devicesConfigured, setDevicesConfigured] = useState(false)
-  const [firstMatch, setFirstMatch] = useState(true)
-  const [p1, setP1] = useState<Character | null>(null)
-  const [p2, setP2] = useState<Character | null>(null)
-  const [winner, setWinner] = useState('JOGADOR 1')
+  const [picks, setPicks] = useState<Picks>(noPicks)
+  const [score, setScore] = useState(noScore)
+  const [result, setResult] = useState<{ game: Game; winner: PlayerId } | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [match, setMatch] = useState(0)
 
-  const play = () => setScreen(devicesConfigured ? 'characters' : 'devices')
-  const goFight = () => { if (firstMatch) setScreen('setup'); else setScreen('fight') }
-  const reset = () => { setScreen('home'); setDevicesConfigured(false); setFirstMatch(true); setP1(null); setP2(null) }
-  const startFight = () => { setFirstMatch(false); setScreen('fight') }
+  const startFight = () => { setNotice(null); setMatch((m) => m + 1); setScreen('fight') }
+  const crash = () => { setNotice(crashMessage); setScreen('characters') }
+
   return (
-    <main className="arena-shell">
-      <div className="content-wrap">
-        {screen === 'home' && <HomeScreen onPlay={play} onControls={() => setScreen('controls')} onInstructions={() => setScreen('instructions')} />}
-        {screen === 'devices' && <DeviceScreen onContinue={() => { setDevicesConfigured(true); setScreen('characters') }} onBack={() => setScreen('home')} />}
-        {screen === 'characters' && <CharacterScreen p1={p1} p2={p2} setP1={setP1} setP2={setP2} onFight={goFight} onControls={() => setScreen('controls')} onBack={() => setScreen('home')} />}
-        {screen === 'setup' && <MatchSetupScreen onStart={startFight} onBack={() => setScreen('characters')} />}
-        {screen === 'fight' && <FightScreen p1={p1} p2={p2} onWin={(name) => { setWinner(name); setScreen('result') }} onError={() => setScreen('characters')} />}
-        {screen === 'result' && <ResultScreen winner={winner} p1={p1} p2={p2} onNext={() => setScreen('rematch')} />}
-        {screen === 'rematch' && <RematchScreen onSame={() => setScreen('fight')} onSwap={() => setScreen('characters')} onEnd={reset} />}
-        {screen === 'controls' && <ControlsScreen onBack={() => setScreen('home')} />}
-        {screen === 'instructions' && <InstructionsScreen onBack={() => setScreen('home')} />}
-      </div>
+    <main>
+      {screen === 'home' && <HomeScreen onPlay={() => setScreen('characters')} onInstructions={() => setScreen('instructions')} />}
+      {screen === 'instructions' && <InstructionsScreen onBack={() => setScreen('home')} />}
+      {screen === 'characters' && (
+        <CharacterScreen picks={picks} notice={notice} onPick={(player, id) => setPicks((p) => ({ ...p, [player]: id }))} onFight={startFight} onBack={() => setScreen('home')} />
+      )}
+      {screen === 'fight' && picks.p1 && picks.p2 && (
+        <ErrorBoundary key={match} origin="combate" onError={crash}>
+          <FightScreen
+            p1={picks.p1}
+            p2={picks.p2}
+            onCrash={crash}
+            onQuit={() => setScreen('characters')}
+            onFinish={(game, winner) => {
+              setResult({ game, winner })
+              setScore((s) => ({ ...s, [winner]: s[winner] + 1 }))
+              setScreen('result')
+            }}
+          />
+        </ErrorBoundary>
+      )}
+      {screen === 'result' && result && (
+        <ResultScreen
+          {...result}
+          score={score}
+          onRematch={startFight}
+          onSwap={() => setScreen('characters')}
+          onEnd={() => { setPicks(noPicks); setScore(noScore); setScreen('home') }}
+        />
+      )}
     </main>
   )
 }
