@@ -10,6 +10,7 @@ URL="${URL%/}"
 check() {
   local path="$1" tentativas=5
   for i in $(seq 1 "$tentativas"); do
+    # Sem seguir redirecionamentos: um 302 para a tela de login não pode contar como sucesso.
     code=$(curl -s -o /dev/null -w "%{http_code}" "$URL$path" || echo 000)
     if [ "$code" = "200" ]; then
       echo "OK   $path (200)"
@@ -18,7 +19,8 @@ check() {
     echo "...  $path respondeu $code (tentativa $i/$tentativas)"
     sleep 5
   done
-  echo "FALHA $path não respondeu 200"
+  echo "FALHA $path não respondeu 200. Cabeçalhos da última resposta:"
+  curl -s -I "$URL$path" | head -n 10 || true
   return 1
 }
 
