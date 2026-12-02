@@ -66,7 +66,7 @@ jobs:
     # Permite exigir aprovação humana antes do deploy (Settings > Environments > production)
     environment:
       name: production
-      url: ${{ steps.deploy.outputs.url }}
+      url: ${{ vars.PRODUCTION_URL }}
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -89,4 +89,6 @@ jobs:
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Publicado em: $url"
       - name: Teste de fumaça pós-deploy
-        run: bash pipeline/smoke-test.sh "${{ steps.deploy.outputs.url }}"
+        # Usa o domínio público de produção. O endereço único de cada deploy
+        # fica atrás da proteção da Vercel (redireciona para login, 302).
+        run: bash pipeline/smoke-test.sh "${{ vars.PRODUCTION_URL }}"
