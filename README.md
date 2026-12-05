@@ -15,17 +15,19 @@ npm build && npm start   # versão de produção (com modo offline)
 ## Estrutura
 
 ```text
-data/            personagens e regras (JSON)
-lib/game/        motor do jogo: TypeScript puro, sem React
-components/      tabuleiro, HUD, painel de ações, tratamento de erros
-screens/         início, seleção, luta, resultado, instruções
-tests/           testes derivados do backlog
+src/app/          rotas e layout do Next.js
+src/components/   tabuleiro, HUD, painel de ações, tratamento de erros
+src/data/         personagens e regras (JSON)
+src/lib/game/     motor do jogo: TypeScript puro, sem React
+src/screens/      início, seleção, luta, resultado, instruções
+tests/            testes derivados do backlog
+public/           imagens e arquivos públicos, incluindo suporte offline
 docs/TP4.md      rastreabilidade, revisão do código, decisões e desvios
 ```
 
 ## Adicionar um personagem
 
-Inclua o retrato em `public/characters/` e a ficha em `data/characters.json`. A seleção agrupa por `universe`. Golpes com efeitos que o motor ainda não conhece precisam de código novo em `lib/game/engine.ts`.
+Inclua o retrato em `public/characters/` e a ficha em `src/data/characters.json`. A seleção agrupa por `universe`. Golpes com efeitos que o motor ainda não conhece precisam de código novo em `src/lib/game/engine.ts`.
 
 ## Simular erros (demonstração do BL04)
 

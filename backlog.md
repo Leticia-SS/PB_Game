@@ -1,10 +1,10 @@
 # Backlog consolidado e especificações
 
-Leticia Saraiva da Silva. Projeto de Bloco, TP3, revisado no TP4.
+Leticia Saraiva da Silva. Projeto de Bloco, TP3, revisado no TP4 (situação em 01/12/2026).
 
 ## Revisão do TP4
 
-O combate passou de tempo real para turnos em tabuleiro hexagonal (sistema 12A All-Stars). Mudaram os critérios de BL01 e BL03, o BL05 passou a valer após a primeira visita, o BL09 foi removido e o BL11 passou a Could.
+O combate passou de tempo real para turnos em tabuleiro hexagonal (sistema 12A All-Stars) que é o sistema usado atualmente em combate estilo RPG ao vivo com dados e calculo manual de dano.. Mudaram os critérios de BL01 e BL03, o BL05 passou a valer após a primeira visita, o BL09 foi removido e o BL11 passou a Could.
 
 ## Ajustes de escopo desde o TP1
 
@@ -22,36 +22,38 @@ O combate passou de tempo real para turnos em tabuleiro hexagonal (sistema 12A A
 
 ## Aprendizados de validação
 
-Registrados no TP3. As mudanças do TP4 (turnos, remoção do BL09 e BL11 como Could) substituem os efeitos correspondentes abaixo.
-
 | Aprendizado | Fonte | Efeito no backlog |
 |---|---|---|
-| O tempo de setup faz o grupo desistir antes de jogar. | Entrevista da Ana (TP1) | BL01 e BL02 são Must e entram logo na primeira sprint. |
-| O competitivo não abre mão de um input que responda no frame certo nem do próprio layout de controles. | Entrevista do Bruno (TP1) | BL03 é Must, com meta de resposta que dá para medir, e o BL11 (remapeamento) é Should. |
-| Estabilidade vale mais do que gráfico bonito, e travar no meio de um evento é o pior cenário. | Entrevista da Carla (TP1) | BL04 é Must, e a parte visual do MVP pode ser simples. |
-| Quem espera a vez assiste à partida e precisa ver placar e tempo durante o combate. | Entrevista da Carla (TP1) e lacuna 1 do TP2 | Overlay de placar na Tela de Combate (BL07). |
-| Menus repetidos acabam com o ritmo, e a Ana se perde com muita opção antes de jogar. | Entrevista da Ana (TP1) e lacuna 2 do TP2 | Revanche sem passar pela configuração (BL08) e Configuração de Partida só na primeira partida, com valores padrão (BL09). |
-| Perfis salvos não tinham lugar no fluxo principal. | Lacuna 3 do TP2 | BL13 fica em Configurações/Controles e é Could, para não atrapalhar quem só quer jogar. |
-| Funções de torneio exigem um sistema só para isso. | Entrevista da Carla (TP1) e análise do TP1 (RF09 depende do RF08) | Chaveamento e troca rápida continuam fora do MVP, anotados para uma versão futura. |
+| O tempo de setup faz o grupo desistir antes de jogar. | Entrevista simulada da Ana (TP1) | BL02 é Must; do menu à luta são 4 cliques. |
+| O competitivo quer profundidade e informação sobre os golpes. | Entrevista simulada do Bruno (TP1) | BL03 é Must; BL14 mostra os dados dos golpes. A resposta por frame deixou de valer com o jogo por turnos. |
+| Travar no meio de um evento é o pior cenário. | Entrevista simulada da Carla (TP1) | BL04 é Must. |
+| Quem espera a vez precisa acompanhar a partida. | Entrevista simulada da Carla e lacuna 1 do TP2 | BL07: placar, rodada e cronômetro no combate. |
+| A troca de turno precisa ser mais visível. | Revisão da autora (TP4) | Novo item BL15. |
+| A tela de instruções não agradou. | Revisão da autora (TP4) | Novo item BL16. |
+| O jogo hoje atende só 2 jogadores e um tipo de partida. | Teste com 2 pessoas (TP4) | Novo item BL17, para o futuro. |
+| Funções de torneio exigem um sistema só para isso. | Entrevista simulada da Carla | Continuam fora do MVP. |
 
 ## Backlog priorizado
 
-| ID | Item | Origem | Prioridade | Sprint | Situação no TP4 |
-|---|---|---|---|---|---|
-| BL01 | Controles compartilhados | RF02, F1.1 | Must | 1 | Adaptado |
-| BL02 | Início de partida em poucos passos | RF01, RNF03, F1.2 | Must | 2 | Feito, falta teste com pessoas |
-| BL03 | Motor de combate por turnos | RNF01, RF05 (básico), F3.1 | Must | 1 e 2 | Adaptado |
-| BL04 | Contenção de erros sem derrubar a sessão | RNF02, F3.3 | Must | 2 | Feito com desvio |
-| BL05 | Funcionamento totalmente offline | RNF05 | Must | 1 | Feito |
-| BL06 | Seleção de personagem básica | RF03 (básico), F2.1 | Must | 1 | Feito |
-| BL07 | Placar, cronômetro e tela de resultado | RF10, F5.1 | Should | 3 | Parcial |
-| BL08 | Revanche rápida | RF04, F5.2 | Should | 3 | Feito |
-| BL09 | Configuração de partida com valores padrão | F1.3 | Removido | - | Removido |
-| BL10 | Combos e cancelamentos | RF05, F3.2 | Should | 3 | Pendente |
-| BL11 | Remapeamento de controles | RF06, F4.1 | Could | 4 | Pendente |
-| BL12 | Preview visual de personagens | RF03, F2.1 | Could | 4 | Pendente |
-| BL13 | Perfis de controle salvos | F4.2 | Could | 4 | Pendente |
-| BL14 | Frame data em menu avançado | RF07, F2.2 | Could | 4 | Parcial |
+| ID | Item | Origem | Prioridade | Sprint | Situação | Observação |
+|---|---|---|---|---|---|---|
+| BL01 | Controles compartilhados | RF02, F1.1 | Must | 1 | Parcial | Jogado só com teclado em 2 sessões de 15 min; falta indicador de turno (BL15) |
+| BL02 | Início de partida em poucos passos | RF01, RNF03, F1.2 | Must | 2 | Parcial | Testado com 2 pessoas, sem tempo registrado; faltam 3 pessoas |
+| BL03 | Motor de combate por turnos | RNF01, RF05 (básico), F3.1 | Must | 1 e 2 | Feito | Adaptado de tempo real; testado com 2 pessoas (invocação, turnos, Focused, Pinch, vida) |
+| BL04 | Contenção de erros | RNF02, F3.3 | Must | 2 | Parcial | Painel dos jogadores sem proteção; 2 sessões de 15 min, não 30 seguidos |
+| BL05 | Funcionamento offline | RNF05, F6.1 | Must | 1 | Feito | Após a primeira visita |
+| BL06 | Seleção de personagem básica | RF03 (básico), F2.1 | Must | 1 | Feito | |
+| BL07 | Placar, cronômetro e resultado | RF10, F5.1 | Should | 3 | Parcial | Placar da sessão só no resultado |
+| BL08 | Revanche rápida | RF04, F5.2 | Should | 3 | Feito | |
+| BL09 | Configuração de partida | F1.3 | - | - | Removido | Sem regras de rounds e arena |
+| BL10 | Combos | RF05, F3.2 | Should | 3 | Pendente | Redefinido para turnos |
+| BL11 | Remapeamento de controles | RF06, F4.1 | Could | 4 | Pendente | |
+| BL12 | Preview visual de personagens | RF03, F2.1 | Could | 4 | Pendente | |
+| BL13 | Perfis de controle salvos | F4.2 | Could | 4 | Pendente | |
+| BL14 | Dados dos golpes | RF07, F2.2 | Could | 4 | Parcial | Frame data deixou de existir |
+| BL15 | Indicador de troca de turno | Revisão da autora | Must | A definir | Pendente | Completa o BL01 |
+| BL16 | Redesenho das instruções | Revisão da autora | Should | A definir | Pendente | |
+| BL17 | Mais jogadores e tipos de jogo | Teste com 2 pessoas | Could | Futuro | Pendente | Amplia o escopo 1 contra 1 |
 
 ## Especificações
 
@@ -64,7 +66,8 @@ Registrados no TP3. As mudanças do TP4 (turnos, remoção do BL09 e BL11 como C
   - Os dois jogadores jogam com o mesmo mouse e teclado, sem tela de configuração.
   - Botões e tiles podem ser focados e acionados pelo teclado.
   - A tela indica de quem é a vez.
-- **Dependências:** Nenhuma
+- **Dependências:** BL03 e BL06
+- **Situação:** parcial. Jogado só com teclado em 2 sessões de 15 minutos; o terceiro critério depende do BL15.
 - **Antes (TP3):** detecção automática de teclado e controle USB em até 3 segundos, com escolha manual em caso de falha. Mudou porque não há controle para teste.
 
 ### BL02: Início de partida em poucos passos
@@ -123,7 +126,7 @@ Registrados no TP3. As mudanças do TP4 (turnos, remoção do BL09 e BL11 como C
   - Cada jogador escolhe entre pelo menos 2 personagens, navegando com o próprio dispositivo.
   - Os personagens se diferenciam na tela por imagem e nome.
   - A luta só começa quando os dois jogadores confirmam.
-- **Dependências:** BL01
+- **Dependências:** Nenhuma
 
 ### BL07: Placar, cronômetro e tela de resultado
 
@@ -131,7 +134,7 @@ Registrados no TP3. As mudanças do TP4 (turnos, remoção do BL09 e BL11 como C
 - **Origem:** RF10 e F5.1. Entrevista da Carla e lacuna 1 do TP2 (placar durante o combate).
 - **História:** Como espectador, quero ver o placar e o tempo durante a partida, para acompanhar mesmo sem estar jogando.
 - **Critérios de aceitação:**
-  - Durante o combate, o placar e o cronômetro aparecem na tela em letra grande, legível de longe.
+  - Durante o combate, o placar da sessão, a rodada e o cronômetro aparecem em letra grande, legível de longe.
   - Ao fim da partida, a tela de resultado mostra o vencedor e o placar final.
   - Se o placar tiver um erro, a partida não é interrompida (BL04).
 - **Dependências:** BL03 e BL04
@@ -143,7 +146,7 @@ Registrados no TP3. As mudanças do TP4 (turnos, remoção do BL09 e BL11 como C
 - **História:** Como jogador casual, quero jogar de novo logo depois da partida, para manter o ritmo da sessão.
 - **Critérios de aceitação:**
   - Na tela de resultado, uma ação repete a luta com os mesmos personagens e volta ao combate em até 3 segundos.
-  - Outra ação leva à Seleção de Personagem para trocar, sem passar pela Configuração de Partida.
+  - Outra ação leva à Seleção de Personagem para trocar.
   - Existe uma opção para encerrar a sessão.
 - **Dependências:** BL07
 
@@ -151,15 +154,14 @@ Registrados no TP3. As mudanças do TP4 (turnos, remoção do BL09 e BL11 como C
 
 Rounds e arena não têm regras na mecânica atual. O jogo usa batalha única em mapa único.
 
-### BL10: Combos e cancelamentos
+### BL10: Combos
 
 - **Prioridade:** Should | **Sprint:** 3
 - **Origem:** RF05 e F3.2. Entrevista do Bruno.
-- **História:** Como jogador competitivo, quero encadear golpes e cancelar animações, para que a execução técnica seja recompensada.
+- **História:** Como jogador competitivo, quero encadear golpes, para que a boa decisão seja recompensada.
 - **Critérios de aceitação:**
-  - Cada personagem tem pelo menos um combo de 2 ou mais golpes encadeados.
-  - Um golpe pode ser cancelado em outro dentro de uma janela de frames definida em um arquivo de configuração.
-  - Os combos respondem tão rápido quanto o combate básico (BL03).
+  - Cada personagem tem pelo menos um combo de 2 golpes, definido nos dados.
+  - O combo é resolvido no mesmo turno.
 - **Dependências:** BL03
 
 ### BL11: Remapeamento de controles
@@ -168,8 +170,8 @@ Rounds e arena não têm regras na mecânica atual. O jogo usa batalha única em
 - **Origem:** RF06 e F4.1. Entrevista do Bruno.
 - **História:** Como jogador competitivo, quero usar meu próprio layout de botões, para jogar do jeito que já domino.
 - **Critérios de aceitação:**
-  - O jogador consegue trocar qualquer ação para outra tecla ou botão do seu dispositivo.
-  - Se duas ações do mesmo jogador ficarem com a mesma tecla, o jogo avisa e não deixa salvar.
+  - O jogador consegue trocar as teclas de atalho.
+  - Se duas ações ficarem com a mesma tecla, o jogo avisa e não deixa salvar.
   - A tela é aberta pela Tela Inicial, como definido no fluxo do TP2.
   - O mapeamento continua salvo depois de fechar e abrir o jogo.
 - **Dependências:** BL01
@@ -194,13 +196,44 @@ Rounds e arena não têm regras na mecânica atual. O jogo usa batalha única em
   - Carregar um perfil aplica o mapeamento em uma única ação.
 - **Dependências:** BL11
 
-### BL14: Frame data em menu avançado
+### BL14: Dados dos golpes
 
 - **Prioridade:** Could | **Sprint:** 4
 - **Origem:** RF07 e F2.2. Entrevista do Bruno.
-- **História:** Como jogador competitivo, quero consultar os dados de frames dos golpes, para estudar meu personagem.
+- **História:** Como jogador competitivo, quero consultar os dados dos golpes, para estudar meu personagem.
 - **Critérios de aceitação:**
-  - Um menu avançado, desligado por padrão, mostra o início, a duração e a recuperação de cada golpe, em frames.
+  - Um menu opcional mostra mínimo no dado, alcance e efeitos de cada golpe.
   - Os dados vêm da mesma fonte usada pelo combate, sem valores repetidos.
   - O menu não aparece no caminho principal.
-- **Dependências:** BL10
+- **Dependências:** BL03
+
+### BL15: Indicador de troca de turno
+
+- **Prioridade:** Must | **Sprint:** a definir
+- **Origem:** revisão da autora no TP4.
+- **História:** Como jogador, quero perceber na hora que o turno mudou, para saber quando é a minha vez.
+- **Critérios de aceitação:**
+  - A cada troca, a tela mostra com destaque de quem é a vez, por aviso ou por painéis de golpes lado a lado com o inativo oculto.
+  - Os golpes de quem não está na vez não podem ser usados, exceto na defesa.
+- **Dependências:** BL03
+
+### BL16: Redesenho das instruções
+
+- **Prioridade:** Should | **Sprint:** a definir
+- **Origem:** revisão da autora no TP4.
+- **História:** Como jogador novo, quero instruções claras e agradáveis, para entender como jogar.
+- **Critérios de aceitação:**
+  - Quem lê a tela consegue explicar como jogar um turno.
+  - O layout é aprovado pela autora.
+- **Dependências:** Nenhuma
+
+### BL17: Mais jogadores e tipos de jogo
+
+- **Prioridade:** Could | **Sprint:** futuro
+- **Origem:** teste com 2 pessoas no TP4.
+- **História:** Como anfitrião, quero partidas com mais pessoas e outros tipos de jogo, para incluir o grupo todo.
+- **Critérios de aceitação:**
+  - Há partida com mais de 2 jogadores.
+  - Há pelo menos 2 tipos de jogo.
+  - O 1 contra 1 continua funcionando.
+- **Dependências:** BL03 e BL06
