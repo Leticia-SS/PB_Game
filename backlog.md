@@ -2,10 +2,6 @@
 
 Leticia Saraiva da Silva. Projeto de Bloco, Arena 12A (versão digital do jogo de mesa 12A All-Stars). Situação em 01/12/2026, após o TP4.
 
-## Revisão do TP4
-
-No TP4, o combate passou de tempo real para turnos em tabuleiro hexagonal. Os critérios de BL01 e BL03 foram ajustados, o BL05 passou a valer após a primeira visita, o BL09 foi incorporado ao BL17 e o BL11 passou a Could.
-
 ## Ajustes de escopo desde o TP1
 
 | Item | Situação anterior | Decisão |
@@ -47,7 +43,7 @@ Combos, atalhos, perfis e preview de personagens não apareceram em nenhuma entr
 |---|---|---|---|---|---|---|
 | BL01 | Controles compartilhados | RF02, F1.1 | Must | 1 | Parcial | Jogado só com teclado em 2 sessões de 15 min; falta indicador de turno (BL15) |
 | BL02 | Início de partida em poucos passos | RF01, RNF03, F1.2 | Must | 2 | Parcial | Testado com 2 pessoas, sem tempo registrado; faltam 3 pessoas |
-| BL03 | Motor de combate por turnos | RNF01, RF05 (básico), F3.1 | Must | 1 e 2 | Feito | Adaptado de tempo real; testado com 2 pessoas (invocação, turnos, Focused, Pinch, vida) |
+| BL03 | Motor de combate por turnos | RNF01, RF05 (básico), F3.1 | Must | 1 e 2 | Feito | Testado com 2 pessoas (invocação, turnos, Focused, Pinch, vida) |
 | BL04 | Contenção de erros | RNF02, F3.3 | Must | 2 | Parcial | Painel dos jogadores sem proteção; 2 sessões de 15 min, não 30 seguidos |
 | BL05 | Funcionamento offline | RNF05, F6.1 | Must | 1 | Feito | Após a primeira visita |
 | BL06 | Seleção de personagem básica | RF03 (básico), F2.1 | Must | 1 | Feito | |
@@ -79,7 +75,6 @@ Combos, atalhos, perfis e preview de personagens não apareceram em nenhuma entr
   - A tela indica de quem é a vez.
 - **Dependências:** BL03 e BL06
 - **Situação:** parcial. Jogado só com teclado em 2 sessões de 15 minutos; o terceiro critério depende do BL15.
-- **Antes (TP3):** detecção automática de teclado e controle USB em até 3 segundos, com escolha manual em caso de falha. Mudou porque não há controle para teste.
 
 ### BL02: Início de partida em poucos passos
 
@@ -191,7 +186,7 @@ Planejado como Should, para escolher mapa e modo antes de lutar (F1.3). Como o j
 - **Critérios de aceitação:**
   - O jogador consegue trocar as teclas de atalho.
   - Se duas ações ficarem com a mesma tecla, o jogo avisa e não deixa salvar.
-  - A tela é aberta pela Tela Inicial, como definido no fluxo do TP2.
+  - A tela é aberta pela Tela Inicial.
   - O mapeamento continua salvo depois de fechar e abrir o jogo.
 - **Dependências:** BL01
 - **Situação:** pendente.
