@@ -1,0 +1,92 @@
+name: CI/CD
+
+# Pull requests: só validam (CI). Push na main: valida e publica na Vercel (CD).
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Cancela execuções antigas da mesma branch quando chega um commit novo.
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "20"
+
+jobs:
+  # 1) Qualidade: tipos, testes do motor e auditoria de dependências
+  quality:
+    name: Qualidade (tipos, testes, auditoria)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Instalar dependências (versões travadas no package-lock)
+        run: npm ci
+      - name: Checar tipos (TypeScript)
+        run: npx tsc --noEmit
+      - name: Testes automáticos do motor (Vitest)
+        run: npx vitest run
+      - name: Auditoria de dependências de produção
+        run: npm audit --omit=dev --audit-level=high
+
+  # 2) Build: garante que o app compila como vai para produção
+  build:
+    name: Build
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Build de produção
+        run: npm run build
+
+  # 3) Deploy: só na main, depois de qualidade e build passarem
+  deploy:
+    name: Deploy na Vercel (main)
+    needs: [quality, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Permite exigir aprovação humana antes do deploy (Settings > Environments > production)
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Instalar Vercel CLI
+        run: npm install --global vercel
+      - name: Puxar configuração do projeto na Vercel
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Build com a configuração da Vercel
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Publicar em produção
+        id: deploy
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "Publicado em: $url"
+      - name: Teste de fumaça pós-deploy
+        run: bash pipeline/smoke-test.sh "${{ steps.deploy.outputs.url }}"
