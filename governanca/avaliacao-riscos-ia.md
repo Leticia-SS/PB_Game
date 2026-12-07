@@ -8,7 +8,7 @@ A tabela com os 10 riscos do código gerado por IA (R01 a R10), as mitigações 
 
 ## Próximos passos
 1. Concluir o BL04 (proteção do painel) e testar 30 minutos seguidos (R06).
-2. Fixar a versão da Vercel CLI no workflow (R08).
+2. Fixar a versão da Vercel CLI (R08): feito no workflow (`VERCEL_CLI_VERSION`).
 3. Confirmar as 4 interpretações de regra pendentes com o livro (R04).
 4. Avaliar uma política de segurança de conteúdo (CSP) sem quebrar o app (R03).
 

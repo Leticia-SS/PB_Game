@@ -6,5 +6,5 @@ Como coletar: `bash pipeline/metricas.sh`. Os pontos de cada item (1 a 5) vêm d
 
 | Data | Itens concluídos (pontos) | Execuções do pipeline (sucesso) | Observação |
 |---|---|---|---|
-| 03/12/2026 | 4 (9 de 33) | preencher | Base do relatório: integração em lote em 30/11 |
+| 07/12/2026 | 4 (9 de 33 pontos) | 9 execuções: 4 sucesso, 3 falha, 2 canceladas (57% sem as canceladas) | Base do relatório: integração em lote em 30/11 |
 | | | | Primeira coleta com tempo de ciclo por PR (a partir do BL15) |

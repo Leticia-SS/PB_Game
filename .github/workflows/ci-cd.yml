@@ -1,6 +1,7 @@
 name: CI/CD
 
 # Pull requests: só validam (CI). Push na main: valida e publica na Vercel (CD).
+# Execução manual na main segue o mesmo fluxo da main (inclui aprovação e deploy).
 on:
   pull_request:
     branches: [main]
@@ -8,16 +9,18 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Cancela execuções antigas da mesma branch quando chega um commit novo.
+# Só execuções de pull request são canceladas por um commit novo.
+# Um push na main nunca cancela um deploy que está esperando aprovação ou rodando.
 concurrency:
   group: ci-cd-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
 env:
   NODE_VERSION: "20"
+  VERCEL_CLI_VERSION: "66.3.0"
 
 jobs:
   # 1) Qualidade: tipos, testes do motor e auditoria de dependências
@@ -56,39 +59,44 @@ jobs:
       - name: Build de produção
         run: npm run build
 
-  # 3) Deploy: só na main, depois de qualidade e build passarem
+  # 3) Deploy: só na main (push ou execução manual), depois de qualidade e build
   deploy:
     name: Deploy na Vercel (main)
     needs: [quality, build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Permite exigir aprovação humana antes do deploy (Settings > Environments > production)
+    # Aprovação humana: Settings > Environments > production > Required reviewers
     environment:
       name: production
-      url: ${{ vars.PRODUCTION_URL }}
+      url: ${{ vars.PRODUCTION_URL || 'https://pb-game.vercel.app' }}
     env:
+      # A CLI da Vercel lê o token da variável de ambiente (não vai na linha de comando)
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      PRODUCTION_URL: ${{ vars.PRODUCTION_URL || 'https://pb-game.vercel.app' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-      - name: Instalar Vercel CLI
-        run: npm install --global vercel
+      - name: Instalar Vercel CLI (versão fixa)
+        run: npm install --global vercel@${{ env.VERCEL_CLI_VERSION }}
       - name: Puxar configuração do projeto na Vercel
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-      - name: Build com a configuração da Vercel
-        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel pull --yes --environment=production
+      - name: Build de produção com a Vercel CLI (mesmo commit validado)
+        run: vercel build --prod
       - name: Publicar em produção
         id: deploy
         run: |
-          url=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }})
+          url=$(vercel deploy --prebuilt --prod --meta githubCommitSha=${{ github.sha }})
           echo "url=$url" >> "$GITHUB_OUTPUT"
           echo "Publicado em: $url"
-      - name: Teste de fumaça pós-deploy
-        # Usa o domínio público de produção. O endereço único de cada deploy
-        # fica atrás da proteção da Vercel (redireciona para login, 302).
-        run: bash pipeline/smoke-test.sh "${{ vars.PRODUCTION_URL }}"
+      - name: Verificar que o deploy é deste commit e que o domínio público aponta para ele
+        run: bash pipeline/verify-deploy.sh "${{ steps.deploy.outputs.url }}"
+      - name: Teste de fumaça no domínio público
+        # O endereço único de cada deploy fica atrás da proteção da Vercel (302),
+        # então o teste usa o domínio público.
+        run: bash pipeline/smoke-test.sh "$PRODUCTION_URL"

@@ -16,8 +16,9 @@ Leticia Saraiva da Silva. Projeto de Bloco, Arena 12A. Este é o registro comple
 | TP4 | Incluir a regra do flinch (BL19) e subir os dados dos golpes (BL14) para Should | Frustração com flinch (Miguel) e falta de clareza dos golpes (Matheus e Hugo) |
 | TP4 | Mover backlog e sprints para arquivos no repositório | Documento menor e itens atualizados junto com o código |
 | TP5 | Pipeline no GitHub Actions publicando na Vercel, só a main, sem banco de dados | O estado fica no navegador; o requisito é jogar offline |
-| TP5 | Deploy pela CLI com o build já validado e deploy automático da Vercel desligado | Garantir que só o que passou nos testes é publicado |
+| TP5 | Deploy pela CLI (versão fixa) a partir do mesmo commit validado, com o deploy automático da Vercel desligado | Garantir que só o que passou nos testes é publicado, sem depender de uma versão nova da CLI |
 | TP5 | Auditoria bloqueia vulnerabilidade alta e crítica | O código do v0 chegou com 97 alertas |
 | TP5 | Teste de fumaça no endereço público, com variável PRODUCTION_URL | A URL única do deploy é protegida e retorna 302 |
 | TP5 | Aprovação humana no ambiente production, PR com checklist e Dependabot | Governança sobre código gerado por IA |
-| TP5 | Uma branch e um PR por item a partir do BL15 | Medir tempo de ciclo por item e rastrear o que foi gerado por IA |
+| TP5 | Uma branch e um PR por item a partir do BL15, com a main protegida | Medir tempo de ciclo por item e rastrear o que foi gerado por IA |
+| TP5 | Cancelar só execuções de pull request e verificar o commit publicado antes do teste de fumaça | A execução #8 foi cancelada por um push novo e o teste de fumaça podia passar contra a versão antiga |
