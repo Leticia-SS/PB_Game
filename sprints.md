@@ -53,6 +53,53 @@ Foram planejadas 4 sprints a partir do primeiro commit (27/10/2026), ajustadas p
 |---|---|---|
 | BL15, BL07, BL19, BL14, BL16, BL20, BL18, BL17, BL13, BL10, BL12, BL11 | BL01, BL02, BL04 | BL03, BL05, BL06, BL08 |
 
+## Fluxo do TP4: valor e custo de atraso
+
+Custo de atraso = valor + urgência + redução de risco (notas de 1 a 5). Pontuação = custo de atraso / tamanho (1 a 5).
+
+| Item | Valor | Urgência | Risco | Custo de atraso | Tamanho | Pontuação | Justificativa |
+|---|---|---|---|---|---|---|---|
+| BL15 | 4 | 4 | 2 | 10 | 1 | 10,0 | Falha vista jogando; ajuste pequeno |
+| BL05 | 3 | 3 | 2 | 8 | 1 | 8,0 | Regra do produto, simples de cumprir |
+| BL08 | 4 | 2 | 1 | 7 | 1 | 7,0 | Mantém o grupo jogando |
+| BL01 | 4 | 4 | 2 | 10 | 2 | 5,0 | Sem controles não há partida |
+| BL06 | 4 | 4 | 2 | 10 | 2 | 5,0 | Pré-requisito da luta |
+| BL02 | 4 | 3 | 2 | 9 | 2 | 4,5 | Ataca o abandono no setup |
+| BL07 | 4 | 2 | 2 | 8 | 2 | 4,0 | A plateia acompanha a sessão |
+| BL04 | 4 | 3 | 4 | 11 | 3 | 3,7 | Travamento é o pior cenário |
+| BL19 | 3 | 2 | 2 | 7 | 2 | 3,5 | Responde ao flinch do Miguel; regra pequena no motor |
+| BL14 | 4 | 2 | 1 | 7 | 2 | 3,5 | Matheus e Hugo não têm clareza dos golpes e de quando usá-los |
+| BL03 | 5 | 5 | 5 | 15 | 5 | 3,0 | Núcleo do produto e maior risco |
+| BL16 | 3 | 2 | 1 | 6 | 2 | 3,0 | Ajuda quem joga pela primeira vez |
+| BL20 | 3 | 1 | 1 | 5 | 2 | 2,5 | Hugo precisa de orientação para escolher; pouco efeito com 2 personagens |
+| BL18 | 4 | 1 | 4 | 9 | 5 | 1,8 | Maior dor do organizador, mas exige servidor |
+| BL17 | 3 | 1 | 4 | 8 | 5 | 1,6 | Amplia o produto, com mudança grande |
+| BL13 | 1 | 1 | 1 | 3 | 2 | 1,5 | Pouco uso com mouse compartilhado |
+| BL10 | 3 | 1 | 3 | 7 | 5 | 1,4 | Profundidade, com regra ainda por definir |
+| BL12 | 2 | 1 | 1 | 4 | 3 | 1,3 | Melhoria visual |
+| BL11 | 1 | 1 | 1 | 3 | 3 | 1,0 | Pouco uso com mouse compartilhado |
+
+As dependências prevalecem sobre a pontuação (BL13 depende do BL11). Nos itens Must, a ordem planejada era BL05, BL06, BL03, BL01, BL02 e BL04.
+
+Realizado: as telas de seis itens saíram em um só lote, e BL07 e BL08 foram antecipados porque usam a mesma tela de luta e de resultado. O código foi gerado em 28/11 e integrado em 30/11 em um único commit de funcionalidade, que não mostra a ordem por item. A partir do BL15, o plano é uma branch por item.
+
+## Plano para o TP5
+
+Ordem sugerida pela pontuação e pelas dependências, uma branch e um commit por item:
+
+| Ordem | Item | O que fecha | Como verificar |
+|---|---|---|---|
+| 1 | BL15 | Indicador de turno e golpes indisponíveis desabilitados, com o motivo | Navegador e partida com 2 pessoas |
+| 2 | BL07 | Placar da sessão visível no combate | Navegador; erro simulado no placar (BL04) |
+| 3 | BL04 | Proteção do painel dos jogadores e teste de 30 min seguidos | Erro simulado no painel; sessão cronometrada |
+| 4 | BL19 | Regra do flinch (3 seguidos, reroll automático) e mensagem no log | Testes do motor com dados controlados (3 flinchs seguidos, 6 no meio, flinch no reroll, dado de dano); partida com 2 pessoas |
+| 5 | BL14 | Golpes dos dois personagens, com mínimo no dado, alcance, efeitos e quando usar | Conferir com a mesma fonte do combate; mostrar a 2 jogadores |
+| 6 | BL02 | Tempo até começar a luta com 3 pessoas | Cronometrar 3 pessoas que nunca jogaram |
+| 7 | BL16 | Redesenho das instruções | Pedir a alguém que explique como jogar um turno |
+| 8 | CI/CD | Pipeline com testes, auditoria e build | Execução no repositório |
+
+Antes disso, conferir as 10 interpretações das regras contra o livro e ajustar o README. BL10 a BL13, BL17, BL18 e BL20 continuam no fim da fila. Combos, atalhos e perfis não apareceram nas entrevistas, então vale validar com mais jogadores antes de investir neles.
+
 ## Justificativa da priorização
 
 | Decisão | Justificativa |
